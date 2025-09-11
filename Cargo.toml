@@ -1,0 +1,3 @@
+[workspace]
+resolver = "3"
+members = ["commander", "driver","interprocess_canceller", "playground"]
