@@ -1,0 +1,9 @@
+[package]
+name = "interprocess_canceller"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = "*"
+rmp-serde = "*"
+interprocess = "*"
