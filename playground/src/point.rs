@@ -57,8 +57,8 @@ impl<'de> Visitor<'de> for PointVisitor {
 		let mut x = None;
 		let mut y = None;
 
-		while let Some(key) = map.next_key::<String>()? {
-			match key.as_str() {
+		while let Some(key) = map.next_key::<Cow<'de, str>>()? {
+			match key.as_ref() {
 				"name" => name = map.next_value()?,
 				"x" => x = map.next_value()?,
 				"y" => y = map.next_value()?,
