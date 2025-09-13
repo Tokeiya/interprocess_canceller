@@ -2,6 +2,7 @@ use serde::de::{Error as DeError, MapAccess, Visitor};
 use serde::ser::SerializeMap;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
+use crate::point;
 use std::borrow::Cow;
 use std::fmt::Formatter;
 
@@ -81,4 +82,16 @@ impl<'de> Deserialize<'de> for Point {
 	{
 		deserializer.deserialize_map(PointVisitor)
 	}
+}
+
+pub fn serde_sample() {
+	let point = point::Point::new("test".to_string(), 1.0, 2.0);
+
+	let str = toml::to_string(&point).unwrap();
+	println!("{}", str);
+
+	let foo = toml::from_str::<Point>(&str).unwrap();
+
+	println!("name:{}", foo.name());
+	println!("x:{}, y:{}", foo.x(), foo.y());
 }
